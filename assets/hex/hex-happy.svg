@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  
+  <defs>
+    <radialGradient id="bg-hx-happy" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#141d46"/>
+      <stop offset="100%" stop-color="#070b22"/>
+    </radialGradient>
+    <linearGradient id="fur-hx-happy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dce3ff"/>
+    </linearGradient>
+    <linearGradient id="wing-hx-happy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9de2"/>
+      <stop offset="100%" stop-color="#6ef3ff"/>
+    </linearGradient>
+    <linearGradient id="horn-hx-happy" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#dce3ff"/>
+      <stop offset="100%" stop-color="#ffe66d"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <polygon points="256,22 464,138 464,374 256,490 48,374 48,138" fill="url(#bg-hx-happy)" stroke="#8be9fd" stroke-width="10"/>
+  <polygon points="256,42 444,148 444,364 256,470 68,364 68,148" fill="none" stroke="#ffe66d" stroke-width="2" opacity="0.45"/>
+  
+  <g transform="translate(256,224) scale(0.72)">
+    <circle cx="-150" cy="-90" r="18" fill="none" stroke="#7be3ff" stroke-width="2.5" opacity="0.65"/>
+         <circle cx="155" cy="-70" r="13" fill="none" stroke="#f093fb" stroke-width="2.5" opacity="0.7"/>
+         <circle cx="132" cy="-120" r="8" fill="#ffe66d" opacity="0.75"/>
+    <!-- Wings -->
+    <g opacity="0.96">
+      <path d="M -45,25 C -130,-40 -225,-30 -255,35 C -210,32 -180,55 -165,92 C -130,68 -95,82 -70,115 C -55,88 -45,62 -45,25 Z" fill="url(#wing-hx-happy)" stroke="#7be3ff" stroke-width="3"/>
+      <path d="M 45,25 C 130,-40 225,-30 255,35 C 210,32 180,55 165,92 C 130,68 95,82 70,115 C 55,88 45,62 45,25 Z" fill="url(#wing-hx-happy)" stroke="#7be3ff" stroke-width="3"/>
+      <path d="M -78,42 L -205,28 M -68,62 L -158,76 M 78,42 L 205,28 M 68,62 L 158,76" stroke="#ffe66d" stroke-width="2" opacity="0.55"/>
+    </g>
+    <!-- Tail -->
+    <path d="M 42,135 Q 112,168 156,118 Q 170,98 158,82 Q 142,115 112,126 Q 74,132 45,108 Z" fill="url(#fur-hx-happy)" stroke="#dce3ff" stroke-width="3"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="112" rx="68" ry="64" fill="url(#fur-hx-happy)" stroke="#dce3ff" stroke-width="2"/>
+    <!-- Belly scales -->
+    <path d="M -32,82 Q 0,94 32,82 M -38,104 Q 0,118 38,104 M -34,126 Q 0,140 34,126 M -22,148 Q 0,158 22,148" fill="none" stroke="#7be3ff" stroke-width="3" opacity="0.45"/>
+    <!-- Horns -->
+    <path d="M -52,-68 Q -74,-128 -44,-146 Q -34,-112 -22,-80 Z" fill="url(#horn-hx-happy)" stroke="#ffe66d" stroke-width="2"/>
+    <path d="M 52,-68 Q 74,-128 44,-146 Q 34,-112 22,-80 Z" fill="url(#horn-hx-happy)" stroke="#ffe66d" stroke-width="2"/>
+    <!-- Ears / Fluffy Mane -->
+    <path d="M -76,-12 L -108,-38 L -84,18 L -102,42 L -62,56 L -38,84 L 0,72 L 38,84 L 62,56 L 102,42 L 84,18 L 108,-38 L 76,-12 L 64,-68 L 28,-90 L 0,-108 L -28,-90 L -64,-68 Z" fill="url(#fur-hx-happy)" stroke="#dce3ff" stroke-width="2.5"/>
+    <!-- Cheeks -->
+    <ellipse cx="-62" cy="14" rx="14" ry="8" fill="#ffb3d9" opacity="0.42"/>
+    <ellipse cx="62" cy="14" rx="14" ry="8" fill="#ffb3d9" opacity="0.42"/>
+    <!-- Eyes & Mouth -->
+    
+      <ellipse cx="-38" cy="-14" rx="20" ry="22" fill="#0e0e22"/>
+      <ellipse cx="38" cy="-14" rx="20" ry="22" fill="#0e0e22"/>
+      <ellipse cx="-38" cy="-12" rx="12" ry="14" fill="#7be3ff" opacity="0.55"/>
+      <ellipse cx="38" cy="-12" rx="12" ry="14" fill="#7be3ff" opacity="0.55"/>
+      <circle cx="-44" cy="-22" r="6" fill="#fff"/>
+      <circle cx="32" cy="-22" r="6" fill="#fff"/>
+      <circle cx="-32" cy="-6" r="3" fill="#fff" opacity="0.7"/>
+      <circle cx="44" cy="-6" r="3" fill="#fff" opacity="0.7"/>
+    
+      <path d="M -24,22 Q 0,54 24,22 Z" fill="#ff758f" stroke="#2c1d3d" stroke-width="3"/>
+      <path d="M -16,24 Q 0,36 16,24" fill="none" stroke="#fff" stroke-width="2" opacity="0.7"/>
+    <!-- Paws -->
+    <ellipse cx="-44" cy="158" rx="22" ry="15" fill="#ffffff" stroke="#dce3ff" stroke-width="2"/>
+    <ellipse cx="44" cy="158" rx="22" ry="15" fill="#ffffff" stroke="#dce3ff" stroke-width="2"/>
+  </g>
+  <text x="256" y="392" text-anchor="middle" fill="#ffffff" font-family="Inter,Segoe UI,system-ui,sans-serif" font-size="36" font-weight="800" letter-spacing="4">HAPPY</text>
+  <text x="256" y="428" text-anchor="middle" fill="#7be3ff" font-family="ui-monospace,monospace" font-size="18" letter-spacing="3">ERA I</text>
+</svg>

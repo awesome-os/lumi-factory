@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi-Factory — SVG Gallery &amp; 60fps Video Studio</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --panel: #0c0d14;
+      --card: #12141e;
+      --border: #232738;
+      --text: #eef1f8;
+      --muted: #8b93a7;
+      --cyan: #00e5ff;
+      --amber: #ffab00;
+      --gold: #fff6d6;
+      --red: #ff2a3d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; min-height: 100vh; }
+    header { padding: 18px 24px; border-bottom: 1px solid var(--border); background: var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header h1 { font-size: 20px; letter-spacing: 0.04em; }
+    header h1 span { color: var(--cyan); }
+    .tabs { display: flex; gap: 8px; }
+    button { cursor: pointer; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; transition: 0.15s; }
+    button:hover, button.active { border-color: var(--cyan); color: var(--cyan); }
+    button.primary { background: rgba(0,229,255,0.14); border-color: rgba(0,229,255,0.5); color: var(--cyan); font-weight: 600; }
+    main { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 180px; object-fit: contain; background: radial-gradient(circle, #101422 0%, #050507 100%); padding: 10px; }
+    .card .meta { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card .id { font-family: ui-monospace, monospace; font-size: 12px; color: var(--gold); }
+    .card .dim { font-size: 11px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .video-wrap { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .video-wrap { grid-template-columns: 1fr; } }
+    #stage { width: 100%; max-height: 70vh; background: #050507; border: 1px solid var(--border); border-radius: 12px; display: block; }
+    .controls { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .controls label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .status { font-family: ui-monospace, monospace; font-size: 12px; color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Lumi-<span>Factory</span> · SVG Gallery &amp; 60fps Video Studio</h1>
+    <div class="tabs">
+      <button id="tabGallery" class="active">SVG Gallery (31)</button>
+      <button id="tabVideo">60fps Video Exporter</button>
+    </div>
+  </header>
+  <main>
+    <section id="viewGallery">
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="viewVideo" class="hidden">
+      <div class="video-wrap">
+        <canvas id="stage" width="1920" height="1080"></canvas>
+        <div class="controls">
+          <div>
+            <label>Scene Template</label>
+            <div class="row" id="sceneBtns">
+              <button data-s="evolution" class="active">Evolution</button>
+              <button data-s="observer">Observer Pulse</button>
+              <button data-s="bumper">Bumper</button>
+              <button data-s="all">Full Reel</button>
+            </div>
+          </div>
+          <div>
+            <label>Aspect Ratio</label>
+            <div class="row" id="aspectBtns">
+              <button data-a="16:9" class="active">16:9</button>
+              <button data-a="9:16">9:16</button>
+              <button data-a="1:1">1:1</button>
+            </div>
+          </div>
+          <div class="row">
+            <button id="playBtn" class="primary">Pause</button>
+            <button id="recordBtn" class="primary">Record 60fps WebM</button>
+          </div>
+          <div class="status" id="vidStatus">Playing · 1920×1080 @ 60fps</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const ASSETS = [
+        ["avatars","lumi-happy","1024×1024"],["avatars","lumi-blood","1024×1024"],["avatars","lumi-harmonic","1024×1024"],
+        ["avatars","lumi-curious","1024×1024"],["avatars","lumi-focused","1024×1024"],["avatars","lumi-celebrate","1024×1024"],
+        ["avatars","lumi-sleepy","1024×1024"],["avatars","lumi-zen","1024×1024"],
+        ["banners","banner-happy","1500×500"],["banners","banner-blood","1500×500"],["banners","banner-harmonic","1500×500"],["banners","banner-trilogy","1500×500"],
+        ["cards","og-awesome-os","1200×630"],["cards","og-planetary-cas","1200×630"],["cards","og-harmony-vs-growth","1200×630"],["cards","og-b8g","1200×630"],
+        ["hex","hex-happy","512×512"],["hex","hex-blood","512×512"],["hex","hex-harmonic","512×512"],["hex","hex-cas","512×512"],["hex","hex-c11","512×512"],["hex","hex-wasm","512×512"],
+        ["stickers","sticker-verified","512×512"],["stickers","sticker-compress","512×512"],["stickers","sticker-residual","512×512"],["stickers","sticker-gpu","512×512"],["stickers","sticker-fast","512×512"],["stickers","sticker-ship-it","512×512"],
+        ["animated","anim-lumi-harmonic-pulse","512×512"],["animated","anim-lumi-observer-scan","512×512"],["animated","anim-lumi-trilogy-orbit","512×512"]
+      ];
+      const cats = ["all","avatars","banners","cards","hex","stickers","animated"];
+      const filtersEl = document.getElementById("filters");
+      const gridEl = document.getElementById("grid");
+      let activeCat = "all";
+
+      function renderGallery() {
+        gridEl.innerHTML = "";
+        for (const [cat, id, dim] of ASSETS) {
+          if (activeCat !== "all" && cat !== activeCat) continue;
+          const path = `../assets/${cat}/${id}.svg`;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<img src="${path}" alt="${id}" loading="lazy"/><div class="meta"><div><div class="id">${id}</div><div class="dim">${cat} · ${dim}</div></div><a href="${path}" download="${id}.svg"><button>SVG</button></a></div>`;
+          gridEl.appendChild(card);
+        }
+      }
+      for (const c of cats) {
+        const b = document.createElement("button");
+        b.textContent = c === "all" ? `All (${ASSETS.length})` : c;
+        if (c === "all") b.classList.add("active");
+        b.onclick = () => { activeCat = c; filtersEl.querySelectorAll("button").forEach(x => x.classList.remove("active")); b.classList.add("active"); renderGallery(); };
+        filtersEl.appendChild(b);
+      }
+      renderGallery();
+
+      const tabG = document.getElementById("tabGallery"), tabV = document.getElementById("tabVideo");
+      const viewG = document.getElementById("viewGallery"), viewV = document.getElementById("viewVideo");
+      tabG.onclick = () => { tabG.classList.add("active"); tabV.classList.remove("active"); viewG.classList.remove("hidden"); viewV.classList.add("hidden"); };
+      tabV.onclick = () => { tabV.classList.add("active"); tabG.classList.remove("active"); viewV.classList.remove("hidden"); viewG.classList.add("hidden"); };
+
+      // 60fps Procedural Motion Engine
+      const canvas = document.getElementById("stage");
+      const ctx = canvas.getContext("2d");
+      const status = document.getElementById("vidStatus");
+      const GOLDEN = 137.50776405 * Math.PI / 180;
+      const TWO_PI = Math.PI * 2;
+      let scene = "evolution", playing = true, recording = false, t = 0, last = null;
+      const DURATION = 8;
+
+      function lerpColor(a, b, k) {
+        const ah = parseInt(a.slice(1), 16), bh = parseInt(b.slice(1), 16);
+        const r = Math.round(((ah >> 16) & 255) * (1 - k) + ((bh >> 16) & 255) * k);
+        const g = Math.round(((ah >> 8) & 255) * (1 - k) + ((bh >> 8) & 255) * k);
+        const bl = Math.round((ah & 255) * (1 - k) + (bh & 255) * k);
+        return `rgb(${r},${g},${bl})`;
+      }
+
+      function drawRing(cx, cy, R, r, p, q, color, lw, rot) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const th = (i / 360) * TWO_PI * q + rot;
+          const rad = R + r * Math.cos(p * th);
+          const x = cx + Math.cos(th) * rad, y = cy + Math.sin(th) * rad;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function render(u) {
+        const w = canvas.width, h = canvas.height, m = Math.min(w, h), cx = w / 2, cy = h / 2;
+        ctx.fillStyle = "#050507";
+        ctx.fillRect(0, 0, w, h);
+
+        let eraColor = "#00e5ff", label = "HARMONIC LUMI · OBSERVER";
+        let mode = scene;
+        if (scene === "all") {
+          const order = ["evolution", "observer", "bumper"];
+          const idx = Math.min(2, Math.floor(u * 3));
+          mode = order[idx];
+          u = (u * 3) - idx;
+        }
+        if (mode === "evolution") {
+          if (u < 0.5) { eraColor = lerpColor("#7be3ff", "#ff2a3d", u * 2); label = u < 0.35 ? "ERA I · HAPPY LUMI (ENTROPY)" : "ERA II · BLOOD-ERA LUMI (EDGE)"; }
+          else { eraColor = lerpColor("#ff2a3d", "#00e5ff", (u - 0.5) * 2); label = "ERA III · HARMONIC LUMI (ALIGNMENT)"; }
+        } else if (mode === "bumper") {
+          label = "AWESOME-OS · B8G · HARMONIC LUMI";
+        }
+
+        // Golden-angle φ residual sparks
+        for (let i = 1; i <= 90; i++) {
+          const ang = i * GOLDEN + u * 0.9;
+          const rad = m * 0.12 + Math.sqrt(i / 90) * m * 0.34;
+          ctx.fillStyle = i % 5 === 0 ? "#ffab00" : eraColor;
+          ctx.globalAlpha = 0.25 + 0.55 * (1 - i / 110);
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, (2 + i % 3) * (m / 1080), 0, TWO_PI);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        drawRing(cx, cy, m * 0.25, m * 0.08, 3, 2, eraColor, m * 0.004, u * TWO_PI * 0.5);
+        drawRing(cx, cy, m * 0.31, m * 0.045, 5, 4, "#fff6d6", m * 0.0018, -u * TWO_PI * 0.35);
+
+        // Central glowing Lumi core
+        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, m * 0.14);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.28, eraColor);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, m * 0.14, 0, TWO_PI);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff6d6";
+        ctx.font = `700 ${Math.round(m * 0.032)}px ui-monospace, monospace`;
+        ctx.textAlign = "center";
+        ctx.fillText(label, cx, h - m * 0.07);
+      }
+
+      document.querySelectorAll("#sceneBtns button").forEach(b => b.onclick = () => {
+        document.querySelectorAll("#sceneBtns button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active"); scene = b.dataset.s; t = 0;
+      });
+      document.querySelectorAll("#aspectBtns button").forEach(b => b.onclick = () => {
+        document.querySelectorAll("#aspectBtns button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        const a = b.dataset.a;
+        canvas.width = a === "16:9" ? 1920 : 1080;
+        canvas.height = a === "9:16" ? 1920 : 1080;
+        status.textContent = `Playing · ${canvas.width}×${canvas.height} @ 60fps`;
+      });
+      document.getElementById("playBtn").onclick = (e) => { playing = !playing; e.target.textContent = playing ? "Pause" : "Play"; };
+
+      document.getElementById("recordBtn").onclick = async () => {
+        if (recording) return;
+        recording = true;
+        const stream = canvas.captureStream(60);
+        const mime = ["video/webm;codecs=vp9","video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "video/webm";
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 30_000_000 });
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        const dur = (scene === "all" ? DURATION * 3 : DURATION) * 1000;
+        rec.start();
+        const t0 = performance.now();
+        await new Promise(res => {
+          function step(now) {
+            const p = Math.min(1, (now - t0) / dur);
+            render(p);
+            status.textContent = `Recording WebM · ${(p * 100).toFixed(0)}%`;
+            if (p < 1) requestAnimationFrame(step); else res();
+          }
+          requestAnimationFrame(step);
+        });
+        rec.stop();
+        await new Promise(res => rec.onstop = res);
+        const url = URL.createObjectURL(new Blob(chunks, { type: mime }));
+        const a = document.createElement("a");
+        a.href = url; a.download = `lumi_factory_${scene}_${canvas.width}x${canvas.height}_60fps.webm`;
+        document.body.appendChild(a); a.click(); a.remove();
+        recording = false;
+        status.textContent = `Downloaded ${a.download}`;
+      };
+
+      function tick(ts) {
+        if (playing && !recording) {
+          if (last !== null) t = (t + (ts - last) / 1000 / (scene === "all" ? DURATION * 3 : DURATION)) % 1;
+          render(t);
+          last = ts;
+        } else last = null;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

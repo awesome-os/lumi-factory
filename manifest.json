@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "name": "awesome-os/lumi-factory",
+  "version": "0.1.0",
+  "license": "MIT",
+  "totalAssets": 31,
+  "assets": [
+    {
+      "id": "lumi-happy",
+      "category": "avatars",
+      "era": "happy",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-happy.svg",
+      "sha512": "485f7154d1dade2df9429f23e2c36a3fdb289c8f23600cbe30e240525e826c9ef9e0546613dce0a608a3f29ab1e7c671ceec63bf79854e780118a8edf7ec1bed"
+    },
+    {
+      "id": "lumi-blood",
+      "category": "avatars",
+      "era": "blood",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-blood.svg",
+      "sha512": "bd35bf3a343247c4baa04442eadcedc886ad47a792ea15126e7235be9eaeabb0519ed56adc7d7eed2b6da2ba07664bea93037227cc122719b9b3a7255c41ca61"
+    },
+    {
+      "id": "lumi-harmonic",
+      "category": "avatars",
+      "era": "harmonic",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-harmonic.svg",
+      "sha512": "afb64d3a8333a09e53decc39f8221e2126daf90ce3b7c131ce2bcde5dde13729518aba94d3291fcba296d3b9d6f3d7564950a769111e61cf5ee315893665e139"
+    },
+    {
+      "id": "lumi-curious",
+      "category": "avatars",
+      "era": "happy",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-curious.svg",
+      "sha512": "ea7914ac4525f846c6eb7b9a2d613026ea70cb238556eb9d49604cdfd0698501eb284a3384c794f80e9b09abdb095ed18b6a3177f8ce819193e11e9e1d1a8a79"
+    },
+    {
+      "id": "lumi-focused",
+      "category": "avatars",
+      "era": "harmonic",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-focused.svg",
+      "sha512": "e721121bb6a7bcb88f362b9e984572bf33d38b4b7aaae6360e2fe8fdf4e7d636c4748008ac2d53666d935bff9eeac23d8006b21a0a9a93b77150952ff21ce971"
+    },
+    {
+      "id": "lumi-celebrate",
+      "category": "avatars",
+      "era": "happy",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-celebrate.svg",
+      "sha512": "4705099eced8c4fba41e28104c59c9596674b2263b35e4d6a9f9ff7bd771a7a48aca0c0d004a2b2bef3904c4a9460d257f3e49ee6e11e4eac826e558ac89dd5e"
+    },
+    {
+      "id": "lumi-sleepy",
+      "category": "avatars",
+      "era": "neutral",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-sleepy.svg",
+      "sha512": "f7a57f48170d1d15f9826df6f40405563c7b404af3c916eec26dd82a69243a14bab2b3be8ebbad42cd5cd4441bf0a24c7c22be571fa9cd392954fb65d325f8ea"
+    },
+    {
+      "id": "lumi-zen",
+      "category": "avatars",
+      "era": "harmonic",
+      "width": 1024,
+      "height": 1024,
+      "path": "assets/avatars/lumi-zen.svg",
+      "sha512": "5946ca3a1338bd89da96bd1ab3ac697d615872d3d459b01c13a7853eb121de2402633f97ac6a5dba2e4dd193191c41dc641eff518383df2f83e0af9407a248a6"
+    },
+    {
+      "id": "banner-happy",
+      "category": "banners",
+      "era": "happy",
+      "width": 1500,
+      "height": 500,
+      "path": "assets/banners/banner-happy.svg",
+      "sha512": "9a0e049060735be71ed7f9c337e046120c92cec087d325ed7fd0597fe0979d5627f064b086c84e39c397199bb8d72e7276c8e16077fdc27e08c202c67b75796e"
+    },
+    {
+      "id": "banner-blood",
+      "category": "banners",
+      "era": "blood",
+      "width": 1500,
+      "height": 500,
+      "path": "assets/banners/banner-blood.svg",
+      "sha512": "36f9a76d11609d6ad4a1a86be38854f4046f19fe70e8b3257f36be0bacd16fe770a5539883fb471ce1a96852172eedb2b5974c06690c3416ffffae7cf04aa926"
+    },
+    {
+      "id": "banner-harmonic",
+      "category": "banners",
+      "era": "harmonic",
+      "width": 1500,
+      "height": 500,
+      "path": "assets/banners/banner-harmonic.svg",
+      "sha512": "a7531f7f987e2d253c0a16be3f3c682662056a1511aefa91b85fc2cbd44c60b1b1ceff5bf05d7bbb168901e1c43956e2dccc88dcc667375078a27bf4e7b4ef2c"
+    },
+    {
+      "id": "banner-trilogy",
+      "category": "banners",
+      "era": "harmonic",
+      "width": 1500,
+      "height": 500,
+      "path": "assets/banners/banner-trilogy.svg",
+      "sha512": "d55e7a1048b468ba0fda1e4d2dfe39b63cb62cbe6030572b335ca2065a4bb07881bc6565b0a36b3f21a982d3963fc2d85dea36d7fe728bbb8ebecd5c524b4c4f"
+    },
+    {
+      "id": "og-awesome-os",
+      "category": "cards",
+      "era": "harmonic",
+      "width": 1200,
+      "height": 630,
+      "path": "assets/cards/og-awesome-os.svg",
+      "sha512": "441240db4fc9476a30065603d6e18ec0048ab354dbbf998433348d884d82a97267cd209974fa2381391e806193d70fdfcc9f32a8447fd3d850c49f112aeb86a0"
+    },
+    {
+      "id": "og-planetary-cas",
+      "category": "cards",
+      "era": "harmonic",
+      "width": 1200,
+      "height": 630,
+      "path": "assets/cards/og-planetary-cas.svg",
+      "sha512": "ae5f9c755e7a4744ab503cd377548e6efd81fd9ed5884dab2a9d4896c732bf9922a42a2f74d79e3b495c74f4ef959e9ce9dbf4c569c8f14fe4a72147a677dce7"
+    },
+    {
+      "id": "og-harmony-vs-growth",
+      "category": "cards",
+      "era": "happy",
+      "width": 1200,
+      "height": 630,
+      "path": "assets/cards/og-harmony-vs-growth.svg",
+      "sha512": "80efb656e8f2115676fbcb0c975e3f3e7033c102a083f66ed10c0511fcde9f7adf56a9df9650dca56b724d66f380613c2f3dae3c4bb00536bf6aca77516b90b0"
+    },
+    {
+      "id": "og-b8g",
+      "category": "cards",
+      "era": "blood",
+      "width": 1200,
+      "height": 630,
+      "path": "assets/cards/og-b8g.svg",
+      "sha512": "90274bb11e1141188b8006f0c1338e50f723d6936d8419ff3e3e9b3354f38a6a389cb6498893143cec02631fd2ca9e04eda98272421d3cb716a8a0318fab4c81"
+    },
+    {
+      "id": "hex-happy",
+      "category": "hex",
+      "era": "happy",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-happy.svg",
+      "sha512": "a97bac8e0a060b74bc64060e7182c12d08156ce773799d1e5362296f94256ba8a72e7d15a1f5bdb96e5b829b2457a071296aa22179ef355a3e61d2275e6a66cd"
+    },
+    {
+      "id": "hex-blood",
+      "category": "hex",
+      "era": "blood",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-blood.svg",
+      "sha512": "91af87af9691292789aa687f0a61d4cbf9181a5fc4de4722dac15fa0f99f9df2bd97ba17302e019943ca3844f1298d4f27b2379ac8577941ad160c6c5f584a91"
+    },
+    {
+      "id": "hex-harmonic",
+      "category": "hex",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-harmonic.svg",
+      "sha512": "44f2d8b5da95a7903812b5dc32e98a069eb6709ce45c929900a1fcd3b56f3925885337c8abe03d1130d7c047732550b0da3c64ccfb254fb85040c2f2be82c0e3"
+    },
+    {
+      "id": "hex-cas",
+      "category": "hex",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-cas.svg",
+      "sha512": "f8165370051c611ce10593b43ebbc350886a5a40883d24effd75e248c6351fcae42d68e4facb7f38741546c1531031ffc8ccea71c173d87033660f6af3b4e65a"
+    },
+    {
+      "id": "hex-c11",
+      "category": "hex",
+      "era": "neutral",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-c11.svg",
+      "sha512": "57562fa0eea7008132bc193eb4c11fc92f5639618be623264e81d799b49be7b53950a4d4ad5e70eedfe458f6cc39c57559e151ebc67bc935054e1e22f874cd47"
+    },
+    {
+      "id": "hex-wasm",
+      "category": "hex",
+      "era": "happy",
+      "width": 512,
+      "height": 512,
+      "path": "assets/hex/hex-wasm.svg",
+      "sha512": "5bb8d3d43580db688f28ddb3ac2157c8ab48a78b32940e5db8d063dde2c06249a1b1e0eea1119b0cc937dc099ea536ac9e7f23d9b12efffd67d5a8f1fd7e621c"
+    },
+    {
+      "id": "sticker-verified",
+      "category": "stickers",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-verified.svg",
+      "sha512": "555a8952e6f1812ff599ed8feb46933c821bc1f0f9ed639b86bb460f41e81f166672064c835783896ee5f8bdf1e2a0729abfa22014b2253d0f6b19fdbd9a0a8b"
+    },
+    {
+      "id": "sticker-compress",
+      "category": "stickers",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-compress.svg",
+      "sha512": "005d3d501e5796f78c7296b81199e7eb3990fdfbb5dec555ca80837496acecef7263255389e5ff4bef6f7967aa4b0c457b989364d33f000217f9e3cea30bdb98"
+    },
+    {
+      "id": "sticker-residual",
+      "category": "stickers",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-residual.svg",
+      "sha512": "1f84fac1eba73109cd6c2edca162a459e7168b112a8c972e042d9f3350e19a1e263448128e6bc6f0e5f37f7eed6e0deca22c07f5a3fd1fb8a6585397e86fdee0"
+    },
+    {
+      "id": "sticker-gpu",
+      "category": "stickers",
+      "era": "blood",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-gpu.svg",
+      "sha512": "1a9f31fba9f49e70300fe7e5ed50820cd9f75003f29b6498858940f3dbe4f1827651742bfde6feff1b0e035551334dbebf2250a1f7296c300d3de81a73f44c2e"
+    },
+    {
+      "id": "sticker-fast",
+      "category": "stickers",
+      "era": "happy",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-fast.svg",
+      "sha512": "4c74435f3f8eca699c17e40a1be16fb4525367f5449bf387be5802eca3efd301424b15a1bf9cae98bfecaa24ecc0564026b156b2bfbffe294b21305025b3101e"
+    },
+    {
+      "id": "sticker-ship-it",
+      "category": "stickers",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/stickers/sticker-ship-it.svg",
+      "sha512": "75aa9642fc9c5c895ef4bf6c48a5694ef63b85d6782083cfb5b320a064ef303e4fed22afdc21a35b90ee73465158d57834181fb72ef04652d9338e241a8aa1a4"
+    },
+    {
+      "id": "anim-lumi-harmonic-pulse",
+      "category": "animated",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/animated/anim-lumi-harmonic-pulse.svg",
+      "sha512": "20cf26443f45a636262291610c6e56151c8b375da1ada68d8c318c02801c65c4fe95256a8141e11c99190544bb2b94504af9cbf06da6e958e6105291c9a8090f"
+    },
+    {
+      "id": "anim-lumi-observer-scan",
+      "category": "animated",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/animated/anim-lumi-observer-scan.svg",
+      "sha512": "fd129b408309801f77b2e42ced23d94ef79624f809cd2546739f183a17920e95845d8b0a349d8b351f9cb31a2cc1534ec688ddf82d3cb2b2a31d614e42c9d09b"
+    },
+    {
+      "id": "anim-lumi-trilogy-orbit",
+      "category": "animated",
+      "era": "harmonic",
+      "width": 512,
+      "height": 512,
+      "path": "assets/animated/anim-lumi-trilogy-orbit.svg",
+      "sha512": "053ce1d5448292500706255c90533b129b8fcce7d0e55793dadb708b1d50df6740bf097dd0be9ff816f14570adc3647abe9fe1643f4c14a5bc97318723f9d79b"
+    }
+  ]
+}
