@@ -105,6 +105,29 @@
       const gridEl = document.getElementById("grid");
       let activeCat = "all";
 
+      function downloadSvgAsPng(path, id, dim) {
+        const [wStr, hStr] = dim.split("×");
+        const w = parseInt(wStr, 10) || 1024;
+        const h = parseInt(hStr, 10) || 1024;
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const cx = c.getContext("2d");
+          cx.drawImage(img, 0, 0, w, h);
+          c.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = `${id}.png`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+          }, "image/png");
+        };
+        img.src = path;
+      }
+
       function renderGallery() {
         gridEl.innerHTML = "";
         for (const [cat, id, dim] of ASSETS) {
@@ -112,7 +135,8 @@
           const path = `../assets/${cat}/${id}.svg`;
           const card = document.createElement("div");
           card.className = "card";
-          card.innerHTML = `<img src="${path}" alt="${id}" loading="lazy"/><div class="meta"><div><div class="id">${id}</div><div class="dim">${cat} · ${dim}</div></div><a href="${path}" download="${id}.svg"><button>SVG</button></a></div>`;
+          card.innerHTML = `<img src="${path}" alt="${id}" loading="lazy"/><div class="meta"><div><div class="id">${id}</div><div class="dim">${cat} · ${dim}</div></div><div style="display:flex;gap:4px;"><button class="png-btn">PNG</button><a href="${path}" download="${id}.svg"><button>SVG</button></a></div></div>`;
+          card.querySelector(".png-btn").onclick = () => downloadSvgAsPng(path, id, dim);
           gridEl.appendChild(card);
         }
       }

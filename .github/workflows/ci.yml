@@ -25,3 +25,22 @@ jobs:
         run: |
           node scripts/generate-svgs.mts
           git diff --exit-code assets/ manifest.json
+      - name: Rasterize all SVGs to exact-size PNGs for X/Discord/web
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin zip >/dev/null
+          mkdir -p dist/png
+          for f in $(find assets -name '*.svg' | sort); do
+            rel="${f#assets/}"
+            out="dist/png/${rel%.svg}.png"
+            mkdir -p "$(dirname "$out")"
+            rsvg-convert "$f" -o "$out"
+          done
+          cp -r hero dist/
+          (cd dist && zip -qr ../lumi-factory-png-pack.zip . && cd .. && sha512sum lumi-factory-png-pack.zip > SHA512SUMS.txt)
+          ls -lh lumi-factory-png-pack.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumi-factory-png-pack
+          path: |
+            lumi-factory-png-pack.zip
+            SHA512SUMS.txt
