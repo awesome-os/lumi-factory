@@ -441,7 +441,7 @@ emit("banners", "banner-trilogy", "harmonic", 1500, 500, makeTrilogyBanner());
 // 4 Open Graph Cards (1200x630)
 emit("cards", "og-awesome-os", "harmonic", 1200, 630, makeOgCard("aos", "Awesome-OS", "Strict ISO C11 · Planetary CAS", "Zero-Import WASM32 · Verified Receipts", "harmonic", "harmonic"));
 emit("cards", "og-planetary-cas", "harmonic", 1200, 630, makeOgCard("cas", "Planetary CAS", "SHA-512 Addressed · Fail-Closed", "Closed relations pack · φ stays residual", "harmonic", "focused"));
-emit("cards", "og-harmony-vs-growth", "happy", 1200, 630, makeOgCard("hvg", "Harmony vs. Growth", "Entropy → Observation → Harmony", "3:2 Closed Loops & Golden Ratio φ", "happy", "curious"));
+emit("cards", "og-harmony-vs-growth", "happy", 1200, 630, makeOgCard("hvg", "Harmony vs. Growth", "Entropy → Observation → Harmony", "3:2 Closed Loops &amp; Golden Ratio φ", "happy", "curious"));
 emit("cards", "og-b8g", "blood", 1200, 630, makeOgCard("b8g", "B8G Benchmarks", "Strict C11 · Zero Dependencies", "RECEIPT.md + repro.sh + SHA512SUMS", "blood", "blood"));
 
 // 6 Hex Emblems (512x512)
