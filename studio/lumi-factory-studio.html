@@ -100,7 +100,15 @@
         ["stickers","sticker-verified","512×512"],["stickers","sticker-compress","512×512"],["stickers","sticker-residual","512×512"],["stickers","sticker-gpu","512×512"],["stickers","sticker-fast","512×512"],["stickers","sticker-ship-it","512×512"],
         ["animated","anim-lumi-harmonic-pulse","512×512"],["animated","anim-lumi-observer-scan","512×512"],["animated","anim-lumi-trilogy-orbit","512×512"]
       ];
-      const cats = ["all","avatars","banners","cards","hex","stickers","animated"];
+      const HEROES = [
+        ["hero","happy_lumi_keyframe","16:9 Keyframe","jpg"],
+        ["hero","blood_lumi_roar","16:9 Keyframe","jpg"],
+        ["hero","blood_lumi_avatar","1:1 Avatar","jpg"],
+        ["hero","harmonic_lumi_keyframe","16:9 Keyframe","jpg"],
+        ["hero","harmonic_lumi_banner","16:9 Banner","jpg"],
+        ["hero","harmonic_lumi_avatar","1:1 Avatar","jpg"]
+      ];
+      const cats = ["all","hero","avatars","banners","cards","hex","stickers","animated"];
       const filtersEl = document.getElementById("filters");
       const gridEl = document.getElementById("grid");
       let activeCat = "all";
@@ -130,6 +138,16 @@
 
       function renderGallery() {
         gridEl.innerHTML = "";
+        if (activeCat === "all" || activeCat === "hero") {
+          for (const [, id, dim, ext] of HEROES) {
+            const path = `../hero/${id}.${ext}`;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `<img src="${path}" alt="${id}" loading="lazy" style="object-fit:cover;padding:0;"/><div class="meta"><div><div class="id">${id}</div><div class="dim">Nano Banana · ${dim}</div></div><a href="${path}" download="${id}.${ext}"><button>JPG</button></a></div>`;
+            gridEl.appendChild(card);
+          }
+        }
+        if (activeCat === "hero") return;
         for (const [cat, id, dim] of ASSETS) {
           if (activeCat !== "all" && cat !== activeCat) continue;
           const path = `../assets/${cat}/${id}.svg`;
@@ -187,6 +205,25 @@
         ctx.restore();
       }
 
+      // Preload Nano Banana hero plates for 60fps Ken Burns video compositing
+      const PLATES = {};
+      for (const name of ["happy_lumi_keyframe", "blood_lumi_roar", "harmonic_lumi_keyframe"]) {
+        const img = new Image();
+        img.src = `../hero/${name}.jpg`;
+        PLATES[name] = img;
+      }
+
+      function drawPlateCover(img, alpha, zoom) {
+        if (!img || !img.complete || !img.naturalWidth || alpha <= 0.01) return;
+        const w = canvas.width, h = canvas.height;
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+        const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
       function render(u) {
         const w = canvas.width, h = canvas.height, m = Math.min(w, h), cx = w / 2, cy = h / 2;
         ctx.fillStyle = "#050507";
@@ -201,41 +238,58 @@
           u = (u * 3) - idx;
         }
         if (mode === "evolution") {
-          if (u < 0.5) { eraColor = lerpColor("#7be3ff", "#ff2a3d", u * 2); label = u < 0.35 ? "ERA I · HAPPY LUMI (ENTROPY)" : "ERA II · BLOOD-ERA LUMI (EDGE)"; }
-          else { eraColor = lerpColor("#ff2a3d", "#00e5ff", (u - 0.5) * 2); label = "ERA III · HARMONIC LUMI (ALIGNMENT)"; }
-        } else if (mode === "bumper") {
-          label = "AWESOME-OS · B8G · HARMONIC LUMI";
+          const zoom = 1.0 + u * 0.1;
+          if (u < 0.36) {
+            const f = u < 0.28 ? 1 : 1 - (u - 0.28) / 0.08;
+            drawPlateCover(PLATES.happy_lumi_keyframe, f, zoom);
+            if (u >= 0.28) drawPlateCover(PLATES.blood_lumi_roar, 1 - f, zoom);
+            eraColor = "#7be3ff"; label = "ERA I · HAPPY LUMI (ENTROPY)";
+          } else if (u < 0.68) {
+            const f = u < 0.60 ? 1 : 1 - (u - 0.60) / 0.08;
+            drawPlateCover(PLATES.blood_lumi_roar, f, zoom);
+            if (u >= 0.60) drawPlateCover(PLATES.harmonic_lumi_keyframe, 1 - f, zoom);
+            eraColor = "#ff2a3d"; label = "ERA II · BLOOD-ERA LUMI (EDGE)";
+          } else {
+            drawPlateCover(PLATES.harmonic_lumi_keyframe, 1, zoom);
+            eraColor = "#00e5ff"; label = "ERA III · HARMONIC LUMI (ALIGNMENT)";
+          }
+        } else if (mode === "observer") {
+          drawPlateCover(PLATES.harmonic_lumi_keyframe, 0.92, 1.02 + Math.sin(u * Math.PI) * 0.05);
+          eraColor = "#00e5ff"; label = "HARMONIC LUMI · OBSERVER";
+        } else {
+          drawPlateCover(PLATES.harmonic_lumi_keyframe, 0.55, 1.08 - u * 0.06);
+          eraColor = "#00e5ff"; label = "AWESOME-OS · B8G · HARMONIC LUMI";
         }
 
+        // Subtle vignette so text and harmonic rings stay razor sharp
+        const vig = ctx.createRadialGradient(cx, cy, m * 0.2, cx, cy, m * 0.78);
+        vig.addColorStop(0, "rgba(5,5,7,0)");
+        vig.addColorStop(1, "rgba(5,5,7,0.72)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+
         // Golden-angle φ residual sparks
-        for (let i = 1; i <= 90; i++) {
+        for (let i = 1; i <= 72; i++) {
           const ang = i * GOLDEN + u * 0.9;
-          const rad = m * 0.12 + Math.sqrt(i / 90) * m * 0.34;
+          const rad = m * 0.16 + Math.sqrt(i / 72) * m * 0.32;
           ctx.fillStyle = i % 5 === 0 ? "#ffab00" : eraColor;
-          ctx.globalAlpha = 0.25 + 0.55 * (1 - i / 110);
+          ctx.globalAlpha = 0.28 + 0.5 * (1 - i / 90);
           ctx.beginPath();
           ctx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, (2 + i % 3) * (m / 1080), 0, TWO_PI);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
 
-        drawRing(cx, cy, m * 0.25, m * 0.08, 3, 2, eraColor, m * 0.004, u * TWO_PI * 0.5);
-        drawRing(cx, cy, m * 0.31, m * 0.045, 5, 4, "#fff6d6", m * 0.0018, -u * TWO_PI * 0.35);
-
-        // Central glowing Lumi core
-        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, m * 0.14);
-        grad.addColorStop(0, "#ffffff");
-        grad.addColorStop(0.28, eraColor);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, m * 0.14, 0, TWO_PI);
-        ctx.fill();
+        drawRing(cx, cy, m * 0.31, m * 0.04, 3, 2, eraColor, m * 0.0028, u * TWO_PI * 0.45);
+        drawRing(cx, cy, m * 0.35, m * 0.025, 5, 4, "#fff6d6", m * 0.0014, -u * TWO_PI * 0.3);
 
         ctx.fillStyle = "#fff6d6";
+        ctx.shadowColor = "rgba(0,0,0,0.9)";
+        ctx.shadowBlur = 12;
         ctx.font = `700 ${Math.round(m * 0.032)}px ui-monospace, monospace`;
         ctx.textAlign = "center";
-        ctx.fillText(label, cx, h - m * 0.07);
+        ctx.fillText(label, cx, h - m * 0.065);
+        ctx.shadowBlur = 0;
       }
 
       document.querySelectorAll("#sceneBtns button").forEach(b => b.onclick = () => {
